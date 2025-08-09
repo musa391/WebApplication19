@@ -1,0 +1,82 @@
+﻿@model WebApplication19.ViewModels.AlbumEkleViewModel
+
+<h2>Albüm Güncelle</h2>
+
+<form asp-action="Guncelle" method="post">
+	<div>
+		<label for="Ad">Albüm Adı:</label>
+		<input type="text" asp-for="yeniAlbum.Ad" required />
+	</div>
+	<div>
+		<label for="Sanatci">Sanatçı Adı:</label>
+		<input type="text" asp-for="yeniAlbum.Sanatci" required />
+	</div>
+	<div>
+		<label for="Sirket">Yapım Şirketi:</label>
+		<input type="text" asp-for="yeniAlbum.Sirket" required />
+    </div>
+	<div>
+		<label for="SarkıAdet">Şarkı Sayısı</label>
+		<input type="number" asp-for="yeniAlbum.SarkiAdet" required/>
+	</div>
+	<div>
+		<label for="CıkısTarihi">Çıkış Tarihi:</label>
+		<input type="date" asp-for="yeniAlbum.CıkısTarihi" required />
+	</div>
+	
+
+	
+	<div>
+		<label for="TurId">Tür:</label>
+		<select asp-for="yeniAlbum.TurId" asp-items="@(new SelectList(Model.Turler, "Id", "Ad"))" required>
+			<option value="">Seçiniz</option>
+		</select>
+	</div>
+	<input type="hidden" asp-for="yeniAlbum.Id" />
+
+	<button type="submit">Albüm Güncelle</button>
+
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			background-color: #f4f4f4;
+			margin: 0;
+			padding: 20px;
+		}
+
+		h2 {
+			color: #333;
+		}
+
+		form {
+			background-color: #fff;
+			padding: 20px;
+			border-radius: 5px;
+			box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+		}
+
+		div {
+			margin-bottom: 15px;
+		}
+
+		label {
+			display: block;
+			margin-bottom: 5px;
+			color: #555;
+		}
+
+		input[type="text"],
+		select {
+			width: 100%;
+			padding: 8px;
+			border: 1px solid #ccc;
+			border-radius: 4px;
+		}
+		button{
+			margin-bottom:15px;
+			backgorund-color:"white";
+			color:green;
+		}
+	</style>
+
+</form>

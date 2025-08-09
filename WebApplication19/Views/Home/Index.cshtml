@@ -1,0 +1,70 @@
+﻿@model List<WebApplication19.Models.Album>
+
+@{
+	ViewData["Title"] = "Albüm Listesi";
+
+}
+
+<a asp-action="Ekle">➕Eklemek için tıklayınız</a>
+
+<style>
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		margin-top: 20px;
+	}
+
+	th, td {
+		border: 1px solid #ccc;
+		padding: 10px;
+		text-align: left;
+		min-width: 120px; 
+	}
+
+	th {
+		background-color: #f0f0f0;
+	}
+
+	tr:nth-child(even) {
+		background-color: #f9f9f9;
+	}
+
+	tr:hover {
+		background-color: #e0e0e0;
+	}
+</style>
+<table>
+	<thead>
+		<tr>
+			<td>Albüm Adı</td>
+			<td>Sanatçı Adı</td>
+			<td>Tür</td>
+			<td>Yapım Şirketi</td>
+			<td>Şarkı Sayısı</td>
+			<td>Çıkış Tarihi</td>
+			<td>Güncelle</td>
+			<td>Sil</td>
+			
+		</tr>
+	</thead>
+
+<tbody>
+@foreach(var a in Model)
+{
+	var AlbumAd = a.TurId == 1 ? "Rock" : a.TurId == 2 ? "Pop" : a.TurId == 3 ? "Jazz" : a.TurId == 4 ? 
+	"Classical" : a.TurId==5 ? "Hip-Hop": a.TurId==6 ? "Electronic ": a.TurId==7 ? "Country" :a.TurId==8 ? "Reggae" : "Blues";
+	<tr>
+		<th>@a.Ad</th>
+		<th>@a.Sanatci</th>
+		<th>@AlbumAd </th>
+		<th>@a.Sirket</th>
+		<th>@a.SarkiAdet</th>
+		<th>@a.CıkısTarihi</th>
+				<th><a asp-action="Guncelle" asp-route-id="@a.Id">Güncelle</a></th>
+				<th><a asp-action="Sil" asp-route-id="@a.Id">Sil</a></th>
+		
+	</tr>
+
+	}
+</tbody>
+</table>
